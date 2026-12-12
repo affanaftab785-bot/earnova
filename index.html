@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,124 +8,179 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554}
-header{background:#123b82;color:white;padding:18px 16px;display:flex;justify-content:space-between;align-items:center}
+header{background:#123b82;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:bold}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
 .lang{background:white;color:#123b82}
-.hero{background:#174b9b;color:white;text-align:center;padding:38px 18px}
-.hero h1{font-size:28px;margin:5px}
+.hero{background:#174b9b;color:white;text-align:center;padding:35px 18px}
+.hero h1{font-size:28px}
 .hero p{line-height:1.8}
 .container{max-width:850px;margin:22px auto;padding:0 14px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #0000000b}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #0000000b;margin-bottom:12px}
 .stat{font-size:23px;font-weight:bold;color:#174b9b;margin-top:10px}
 h2{font-size:21px}
-.task{margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.task p{color:#64748b;line-height:1.5}
-.task button{background:#174b9b;color:white;white-space:nowrap}
-.notice{background:#e7efff;padding:15px;border-radius:10px;line-height:1.8}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.task p{color:#64748b;line-height:1.6}
+.task button,.primary{background:#174b9b;color:white}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.auth button{background:#174b9b;color:white}
+.auth button.active{background:#0d2858}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.auth-form{display:none}
+.auth-form.show{display:block}
+.full{width:100%}
+.message{line-height:1.8;color:#174b9b;margin-top:10px}
+.notice{background:#e7efff;padding:15px;border-radius:10px;line-height:1.8;margin-top:18px}
 footer{text-align:center;padding:25px;color:#64748b}
-[dir="rtl"] .task{flex-direction:row-reverse}
-@media(max-width:480px){.task{align-items:flex-start;flex-direction:column}[dir="rtl"] .task{flex-direction:column}.task button{width:100%}}
+@media(max-width:480px){.task{align-items:flex-start;flex-direction:column}.task button{width:100%}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">Earnova</div>
- <button class="lang" onclick="toggleLang()" id="langBtn">English</button>
+<div class="logo">Earnova</div>
+<button class="lang" onclick="toggleLang()" id="langBtn">English</button>
 </header>
 
 <section class="hero">
- <h1 id="welcome">Earnova میں خوش آمدید</h1>
- <p id="intro">آن لائن کام تلاش کریں، کام مکمل کریں اور اپنی محنت کا معاوضہ حاصل کریں۔</p>
+<h1 id="welcome">Earnova میں خوش آمدید</h1>
+<p id="intro">آن لائن کام تلاش کریں، کام مکمل کریں اور اپنی محنت کا معاوضہ حاصل کریں۔</p>
 </section>
 
 <main class="container">
- <div class="stats">
-  <div class="card">
-   <div id="balanceLabel">میرا بیلنس</div>
-   <div class="stat">Rs. 0</div>
-  </div>
-  <div class="card">
-   <div id="taskLabel">دستیاب کام</div>
-   <div class="stat">0</div>
-  </div>
- </div>
+<h2 id="accountHeading">اپنا اکاؤنٹ بنائیں یا لاگ ان کریں</h2>
 
- <h2 id="tasksHeading">دستیاب کام</h2>
- <div class="card">
-  <div class="task">
-   <div>
-    <strong id="task1">ڈیٹا انٹری</strong>
-    <p id="desc1">معلومات کو درست طریقے سے درج کریں۔</p>
-   </div>
-   <button onclick="demo()" id="btn1">مزید دیکھیں</button>
-  </div>
- </div>
- <div class="card">
-  <div class="task">
-   <div>
-    <strong id="task2">سروے اور سوالنامے</strong>
-    <p id="desc2">آن لائن سوالات کے جوابات دیں۔</p>
-   </div>
-   <button onclick="demo()" id="btn2">مزید دیکھیں</button>
-  </div>
- </div>
- <div class="card">
-  <div class="task">
-   <div>
-    <strong id="task3">تحریر اور ترجمہ</strong>
-    <p id="desc3">تحریر یا ترجمے کے کام مکمل کریں۔</p>
-   </div>
-   <button onclick="demo()" id="btn3">مزید دیکھیں</button>
-  </div>
- </div>
+<div class="card">
+<div class="auth">
+<button class="active" id="regTab" onclick="showForm('register')">رجسٹریشن</button>
+<button id="loginTab" onclick="showForm('login')">لاگ ان</button>
+</div>
 
- <h2 id="paymentHeading">رقم نکلوانے کے طریقے</h2>
- <div class="card">
-  <strong>JazzCash</strong> &nbsp; | &nbsp; <strong>Easypaisa</strong>
-  <p id="paymentNote">رقم نکلوانے کی سہولت جلد شامل کی جائے گی۔</p>
- </div>
+<form id="register" class="auth-form show" onsubmit="demoAuth(event)">
+<input type="text" id="name" placeholder="آپ کا پورا نام" required>
+<input type="email" placeholder="ای میل ایڈریس" required>
+<input type="password" placeholder="پاس ورڈ" minlength="8" required>
+<button class="primary full" id="regButton">اکاؤنٹ بنائیں</button>
+</form>
 
- <div class="notice" style="margin-top:18px">
-  <strong id="noticeTitle">اہم اطلاع</strong>
-  <p id="noticeText">یہ ابتدائی نمونہ ہے۔ اصل کام، اکاؤنٹس اور ادائیگی کا نظام ابھی فعال نہیں ہے۔ کسی کام یا کمائی کی ضمانت نہیں۔</p>
- </div>
+<form id="login" class="auth-form" onsubmit="demoAuth(event)">
+<input type="email" placeholder="ای میل ایڈریس" required>
+<input type="password" placeholder="پاس ورڈ" required>
+<button class="primary full" id="loginButton">لاگ ان کریں</button>
+</form>
+<p class="message" id="authMessage"></p>
+</div>
+
+<div class="stats">
+<div class="card">
+<div id="balanceLabel">میرا بیلنس</div>
+<div class="stat">Rs. 0</div>
+</div>
+<div class="card">
+<div id="taskLabel">دستیاب کام</div>
+<div class="stat">0</div>
+</div>
+</div>
+
+<h2 id="tasksHeading">دستیاب کام</h2>
+
+<div class="card">
+<div class="task">
+<div><strong id="task1">ڈیٹا انٹری</strong><p id="desc1">معلومات کو درست طریقے سے درج کریں۔</p></div>
+<button onclick="demo()" id="btn1">مزید دیکھیں</button>
+</div>
+</div>
+
+<div class="card">
+<div class="task">
+<div><strong id="task2">سروے اور سوالنامے</strong><p id="desc2">آن لائن سوالات کے جوابات دیں۔</p></div>
+<button onclick="demo()" id="btn2">مزید دیکھیں</button>
+</div>
+</div>
+
+<div class="card">
+<div class="task">
+<div><strong id="task3">تحریر اور ترجمہ</strong><p id="desc3">تحریر یا ترجمے کے کام مکمل کریں۔</p></div>
+<button onclick="demo()" id="btn3">مزید دیکھیں</button>
+</div>
+</div>
+
+<h2 id="paymentHeading">رقم نکلوانے کے طریقے</h2>
+<div class="card">
+<strong>JazzCash</strong> | <strong>Easypaisa</strong>
+<p id="paymentNote">رقم نکلوانے کی سہولت جلد شامل کی جائے گی۔</p>
+</div>
+
+<div class="notice">
+<strong id="noticeTitle">اہم اطلاع</strong>
+<p id="noticeText">یہ ابتدائی نمونہ ہے۔ اصل اکاؤنٹس، کام اور ادائیگیاں ابھی فعال نہیں ہیں۔</p>
+</div>
 </main>
 
 <footer>© 2026 Earnova</footer>
 
 <script>
 let english=false;
-function toggleLang(){
- english=!english;
- document.documentElement.lang=english?"en":"ur";
- document.documentElement.dir=english?"ltr":"rtl";
- const words={
- langBtn:["English","اردو"],
- welcome:["Welcome to Earnova","Earnova میں خوش آمدید"],
- intro:["Find online tasks, complete work and earn for your effort.","آن لائن کام تلاش کریں، کام مکمل کریں اور اپنی محنت کا معاوضہ حاصل کریں۔"],
- balanceLabel:["My Balance","میرا بیلنس"],
- taskLabel:["Available Tasks","دستیاب کام"],
- tasksHeading:["Available Tasks","دستیاب کام"],
- task1:["Data Entry","ڈیٹا انٹری"],
- desc1:["Enter information accurately.","معلومات کو درست طریقے سے درج کریں۔"],
- task2:["Surveys & Questionnaires","سروے اور سوالنامے"],
- desc2:["Answer online questions.","آن لائن سوالات کے جوابات دیں۔"],
- task3:["Writing & Translation","تحریر اور ترجمہ"],
- desc3:["Complete writing or translation tasks.","تحریر یا ترجمے کے کام مکمل کریں۔"],
- btn1:["View Details","مزید دیکھیں"],
- btn2:["View Details","مزید دیکھیں"],
- btn3:["View Details","مزید دیکھیں"],
- paymentHeading:["Withdrawal Methods","رقم نکلوانے کے طریقے"],
- paymentNote:["Withdrawal options will be added soon.","رقم نکلوانے کی سہولت جلد شامل کی جائے گی۔"],
- noticeTitle:["Important Notice","اہم اطلاع"],
- noticeText:["This is an initial demo. Real tasks, accounts and payments are not active yet. No earnings are guaranteed.","یہ ابتدائی نمونہ ہے۔ اصل کام، اکاؤنٹس اور ادائیگی کا نظام ابھی فعال نہیں ہے۔ کسی کام یا کمائی کی ضمانت نہیں۔"]
- };
- for(const id in words)document.getElementById(id).textContent=words[id][english?0:1];
+
+function showForm(type){
+document.getElementById('register').classList.toggle('show',type==='register');
+document.getElementById('login').classList.toggle('show',type==='login');
+document.getElementById('regTab').classList.toggle('active',type==='register');
+document.getElementById('loginTab').classList.toggle('active',type==='login');
+document.getElementById('authMessage').textContent='';
 }
+
+function demoAuth(event){
+event.preventDefault();
+document.getElementById('authMessage').textContent=english
+?'This is a preview only. Real account registration is not connected yet.'
+:'یہ صرف نمونہ ہے۔ حقیقی اکاؤنٹ بنانے کا نظام ابھی منسلک نہیں ہے۔';
+}
+
 function demo(){
- alert(english?"This is a design preview. Task registration is not active yet.":"یہ صرف ڈیزائن کا نمونہ ہے۔ کام کے لیے رجسٹریشن ابھی فعال نہیں۔");
+alert(english?'Tasks are not active yet.':'کام ابھی فعال نہیں ہیں۔');
+}
+
+function toggleLang(){
+english=!english;
+document.documentElement.lang=english?'en':'ur';
+document.documentElement.dir=english?'ltr':'rtl';
+
+const words={
+langBtn:['اردو','English'],
+welcome:['Welcome to Earnova','Earnova میں خوش آمدید'],
+intro:['Find online tasks, complete work and earn for your effort.','آن لائن کام تلاش کریں، کام مکمل کریں اور اپنی محنت کا معاوضہ حاصل کریں۔'],
+accountHeading:['Create an account or Login','اپنا اکاؤنٹ بنائیں یا لاگ ان کریں'],
+regTab:['Register','رجسٹریشن'],
+loginTab:['Login','لاگ ان'],
+balanceLabel:['My Balance','میرا بیلنس'],
+taskLabel:['Available Tasks','دستیاب کام'],
+tasksHeading:['Available Tasks','دستیاب کام'],
+task1:['Data Entry','ڈیٹا انٹری'],
+desc1:['Enter information accurately.','معلومات کو درست طریقے سے درج کریں۔'],
+task2:['Surveys & Questionnaires','سروے اور سوالنامے'],
+desc2:['Answer online questions.','آن لائن سوالات کے جوابات دیں۔'],
+task3:['Writing & Translation','تحریر اور ترجمہ'],
+desc3:['Complete writing or translation tasks.','تحریر یا ترجمے کے کام مکمل کریں۔'],
+btn1:['View Details','مزید دیکھیں'],
+btn2:['View Details','مزید دیکھیں'],
+btn3:['View Details','مزید دیکھیں'],
+regButton:['Create Account','اکاؤنٹ بنائیں'],
+loginButton:['Login','لاگ ان کریں'],
+paymentHeading:['Withdrawal Methods','رقم نکلوانے کے طریقے'],
+paymentNote:['Withdrawal options will be added soon.','رقم نکلوانے کی سہولت جلد شامل کی جائے گی۔'],
+noticeTitle:['Important Notice','اہم اطلاع'],
+noticeText:['This is a demo. Real accounts, tasks and payments are not active yet.','یہ ابتدائی نمونہ ہے۔ اصل اکاؤنٹس، کام اور ادائیگیاں ابھی فعال نہیں ہیں۔']
+};
+
+for(const id in words){
+const el=document.getElementById(id);
+if(el)el.textContent=words[id][english?0:1];
+}
+document.getElementById('name').placeholder=english?'Your full name':'آپ کا پورا نام';
+document.querySelectorAll('input[type=email]').forEach(e=>e.placeholder=english?'Email address':'ای میل ایڈریس');
+document.querySelectorAll('input[type=password]').forEach(e=>e.placeholder=english?'Password':'پاس ورڈ');
+document.getElementById('authMessage').textContent='';
 }
 </script>
 </body>
